@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    #embed { position: absolute; inset: 0; width: 100vw; height: 100vh; border: 0; }
+    /* blocks clicks so the video UI never pops up */
+    #shield { position: absolute; inset: 0; z-index: 2; }
+  </style>
+</head>
+<body>
+  <div id="embed"></div>
+  <div id="shield"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    function onYouTubeIframeAPIReady() {
+      new YT.Player('embed', {
+        videoId: 'RtU_mdL2vBM',   // replace if the stream is dead
+        width: '100%',
+        height: '100%',
+        playerVars: {
+          autoplay: 1,
+          mute: 1,                // required for autoplay
+          controls: 0,
+          modestbranding: 1,
+          rel: 0,
+          fs: 0,
+          disablekb: 1,
+          iv_load_policy: 3,
+          cc_load_policy: 0,
+          playsinline: 1,
+          origin: location.origin // helps when hosted on a real URL
+        },
+        events: {
+          onReady: e => { e.target.mute(); e.target.playVideo(); },
+          onError: e => console.log('YT error', e.data)
+        }
+      });
+    }
+  </script>
+</body>
+</html>
